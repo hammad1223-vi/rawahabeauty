@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rawaha Cosmetics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff5f7, #ffe6f0, #fff5f7);
+      color: #333;
+    }
+
+    /* Splash Screen */
+    .splash {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(135deg, #ffdde8, #ffe6f0, #ffd1dc);
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .splash .logo2 {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(176, 48, 96, 0.3);
+      animation: popIn 0.8s ease-out;
+      position: relative;
+      z-index: 10000;
+    }
+
+    .splash .logo2 img { width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes popIn { from {opacity: 0; transform: scale(0.6);} to {opacity: 1; transform: scale(1);} }
+
+    .brand {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #b03060;
+      text-align: center;
+    }
+
+    /* Logo transition animation */
+    .move-logo {
+      animation: moveToHeader 1.2s ease-in-out forwards;
+      animation-delay: 2.2s;
+    }
+
+    @keyframes moveToHeader {
+      from {
+        transform: translate(0,0) scale(1);
+      }
+      to {
+        transform: translate(-120px, -200px) scale(0.34);
+        opacity: 0.9;
+      }
+    }
+
+    /* Fade out splash */
+    .fade-out {
+      animation: fadeOut 0.8s ease-in forwards;
+      animation-delay: 3.4s;
+    }
+
+    @keyframes fadeOut { from {opacity: 1;} to {opacity: 0; visibility: hidden;} }
+
+    #main-content { display: none; animation: fadeIn 1s ease-in forwards; }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+    /* Header */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 20px;
+      border-bottom: 2px solid #f3c1d3;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo img {
+      width: 55px; height: 55px; border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #b03060;
+      transition: transform 0.3s ease;
+    }
+    .logo img:hover { transform: scale(1.1); }
+
+    .company-title {
+      flex-grow: 1;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #b03060;
+      letter-spacing: 1px;
+    }
+
+    nav { flex-basis: 100%; text-align: center; margin-top: 10px; }
+    nav a {
+      margin: 0 18px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav a:hover { color: #b03060; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px; left: 0;
+      width: 0%; height: 2px;
+      background: #b03060;
+      transition: width 0.3s;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* Featured Products */
+    .featured-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 40px 20px 25px;
+      color: #111;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      padding: 0 20px 60px;
+    }
+
+    .product-card {
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #b03060;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #888;
+      font-weight: 400;
+      font-size: 1rem;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash" class="splash">
+    <div id="splash-logo" class="logo2"><img src="IMG-20250905-WA0012.jpg" alt="Rawaha Logo"></div>
+    <div class="brand">Rawaha Beauty</div>
+  </div>
+
+  <!-- Main Website -->
+  <div id="main-content">
+    <header>
+      <div class="logo">
+        <img src="IMG-20250905-WA0012.jpg" alt="Logo">
+      </div>
+      <div class="company-title">Rawaha Cosmetics</div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="https://wa.me/+923089451489">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2 class="featured-title">✨ Featured Collection ✨</h2>
+      <a href="https://wa.me/+923089451489" style="text-decoration: none;">
+      <div class="products">
+        <!-- Keep your product cards here -->
+      
+      <!-- Product 1 -->
+      
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0016.jpg" alt="Foundation">
+        <div class="product-name">Perfect Lip Stick</div>
+        <div class="price">
+          <span class="original-price">Rs. 2,200</span>
+          Rs. 1,600
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0025.jpg" alt="Brush Set">
+        <div class="product-name">DUCare Brush Set</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+    
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0017.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0018.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0019.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0020.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+   
+      <!-- Product 8 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0021.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 9-->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0022.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0023.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 11 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0024.jpg" alt="Brush Set">
+        <div class="product-name">DUCare</div>
+        <div class="price">
+          <span class="original-price">Rs. 3,000</span>
+          Rs. 2,100
+        </div>
+      </div>
+
+      <!-- Product 12 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0025.jpg" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+
+      <!-- Product 13 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0026.jpg" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+
+
+      <!-- Product 14 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0027.jpg" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+
+      <!-- Product 15 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0028.jpg" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+
+      <!-- Product 16 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0029.jpg" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+
+      <!-- Product 17 -->
+      <div class="product-card">
+        <img src="IMG-20250906-WA0030.jpg" alt="Lipstick">
+        <div class="product-name">Velvet Matte Lipstick</div>
+        <div class="price">
+          <span class="original-price">Rs. 1,500</span>
+          Rs. 950
+        </div>
+      </div>
+    </div>
+</a>
+<script>
+    (function(){
+      const splash=document.getElementById('splash');
+      const main=document.getElementById('main-content');
+      const total=3000; // 3 seconds
+      setTimeout(()=>{
+        splash.style.display='none';
+        main.style.display='block';
+      },total);
+    })();
+ </script>
+</body>
+</html>
